@@ -11,7 +11,7 @@ export const C = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as cons
 export const HURUF = '"Inter Display", Inter, "DejaVu Sans", sans-serif';
 export const eOut = Easing.bezier(0.16, 1, 0.3, 1);
 export const eIn = Easing.bezier(0.7, 0, 0.84, 0);
-const eBack = Easing.out(Easing.back(2));
+export const eBack = Easing.out(Easing.back(2));
 /** 0→1 mulai a, lama d */
 export const pr = (t: number, a: number, d: number, e: (x: number) => number = eOut) => interpolate(t, [a, a + d], [0, 1], { ...C, easing: e });
 
@@ -105,8 +105,8 @@ export const Slam: React.FC<{ t: number; a: number; baris: [string, string?]; sa
     return { x1: 540 + Math.cos(sd) * r0, y1: 900 + Math.sin(sd) * r0, x2: 540 + Math.cos(sd) * r1, y2: 900 + Math.sin(sd) * r1, w: 3 + acak(i * 7) * 5 };
   });
   const cincin = pr(t, a, 0.6, Easing.out(Easing.cubic));
-  const teks = (warna: string, ofs: number, op: number, glow?: boolean) => (
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 540, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateX(${ofs + getar}px) scale(${s})`, transformOrigin: '540px 360px', opacity: op, filter: blur > 0.4 ? `blur(${blur}px)` : undefined, mixBlendMode: ofs === 0 ? undefined : 'screen' }}>
+  const teks = (warna: string, ofs: number, op: number, glow?: boolean, hias?: boolean) => (
+    <div data-qa={hias ? 'hias' : undefined} style={{ position: 'absolute', left: 0, right: 0, top: 540, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateX(${ofs + getar}px) scale(${s})`, transformOrigin: '540px 360px', opacity: op, filter: blur > 0.4 ? `blur(${blur}px)` : undefined, mixBlendMode: ofs === 0 ? undefined : 'screen' }}>
       {baris.filter(Boolean).map((b, i) => (
         <div key={i} style={{ fontFamily: HURUF, fontWeight: 900, fontSize: ukr, lineHeight: 0.98, letterSpacing: -8, whiteSpace: 'nowrap', color: ofs === 0 ? (i === 1 ? K.cyan : '#FFFFFF') : warna, textShadow: glow && i === 1 ? '0 0 44px rgba(79,227,236,0.6)' : undefined }}>{b}</div>
       ))}
@@ -116,7 +116,7 @@ export const Slam: React.FC<{ t: number; a: number; baris: [string, string?]; sa
     <AbsoluteFill>
       <AbsoluteFill style={{ background: 'rgba(7,11,16,0.62)' }} />
       {sampahLatar && (
-        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, opacity: 0.16 }}>
+        <svg data-qa="hias" width={1080} height={1920} style={{ position: 'absolute', inset: 0, opacity: 0.16 }}>
           {Array.from({ length: 6 }, (_, c) => (
             <text key={c} x={70 + c * 180} y={0} fontFamily={MONO} fontSize={46} fill={K.cyan}>
               {Array.from({ length: 22 }, (_, j) => (
@@ -132,8 +132,8 @@ export const Slam: React.FC<{ t: number; a: number; baris: [string, string?]; sa
         ))}
         <circle cx={540} cy={900} r={160 + cincin * 760} fill="none" stroke={K.cyan} strokeWidth={6 * (1 - cincin)} opacity={1 - cincin} />
       </svg>
-      {teks(K.err, -dx, 0.9)}
-      {teks(K.cyan, dx, 0.9)}
+      {teks(K.err, -dx - 0.001, 0.9, false, true)}
+      {teks(K.cyan, dx + 0.001, 0.9, false, true)}
       {teks('#fff', 0, 1, true)}
       <AbsoluteFill style={{ background: '#FFFFFF', opacity: kilat }} />
     </AbsoluteFill>
@@ -143,7 +143,7 @@ export const Slam: React.FC<{ t: number; a: number; baris: [string, string?]; sa
 /* ------------------------------------------------------------------ */
 /* HITUNG: dua angka naik cepat + gelombang kotak (cepat vs lambat)    */
 /* ------------------------------------------------------------------ */
-const Gelombang: React.FC<{ t: number; y: number; periode: number; kecepatan: number; warna: string; amp?: number }> = ({ t, y, periode, kecepatan, warna, amp = 38 }) => {
+export const Gelombang: React.FC<{ t: number; y: number; periode: number; kecepatan: number; warna: string; amp?: number }> = ({ t, y, periode, kecepatan, warna, amp = 38 }) => {
   const x0 = 90, lebar = 900;
   const geser = (t * kecepatan) % periode;
   let d = '';
@@ -258,7 +258,7 @@ export const Alur: React.FC<{ t: number; a: number }> = ({ t, a }) => {
 /* ------------------------------------------------------------------ */
 /* KETIK: baris kode diketik, angka disorot, teks sampah → terbaca     */
 /* ------------------------------------------------------------------ */
-const resolusi = (teks: string, p: number, seed: number) =>
+export const resolusi = (teks: string, p: number, seed: number) =>
   teks
     .split('')
     .map((c, i) => (c === ' ' ? ' ' : i < p * teks.length * 1.15 ? c : sampah(1, seed + i + Math.floor(p * 40))))
@@ -332,7 +332,7 @@ export const Ketik: React.FC<{ t: number; a: number }> = ({ t, a }) => {
 /* ------------------------------------------------------------------ */
 /* UNGKAP: partikel berkumpul jadi nama, lalu teaser video berikutnya  */
 /* ------------------------------------------------------------------ */
-const titikTeks = (teks: string, ukuran: number, langkah: number): [number, number][] => {
+export const titikTeks = (teks: string, ukuran: number, langkah: number): [number, number][] => {
   const c = document.createElement('canvas');
   c.width = 1000;
   c.height = 300;
@@ -349,7 +349,7 @@ const titikTeks = (teks: string, ukuran: number, langkah: number): [number, numb
   return out;
 };
 
-export const Ungkap: React.FC<{ t: number; a: number; teaser: string }> = ({ t, a, teaser }) => {
+export const Ungkap: React.FC<{ t: number; a: number; teaser: string; tagline?: string; kicker?: string }> = ({ t, a, teaser, tagline = 'Coba dulu, ngerti belakangan.', kicker = 'BESOK' }) => {
   const l = t - a;
   const titik = useMemo(() => titikTeks('1HERTZ', 215, 7), []);
   const kristal = pr(l, 1.25, 0.35);
@@ -385,9 +385,9 @@ export const Ungkap: React.FC<{ t: number; a: number; teaser: string }> = ({ t, 
       <div style={{ position: 'absolute', left: 0, right: 0, top: 710, textAlign: 'center', fontFamily: HURUF, fontWeight: 900, fontSize: 215, letterSpacing: -6, color: '#fff', opacity: kristal, textShadow: '0 0 60px rgba(79,227,236,0.7)', lineHeight: 1.2 }}>
         1<span style={{ color: K.cyan }}>HERTZ</span>
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 990, textAlign: 'center', fontFamily: MONO, fontSize: 36, letterSpacing: 6, color: K.dim, opacity: tag, transform: `translateY(${(1 - tag) * 20}px)` }}>Coba dulu, ngerti belakangan.</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 990, textAlign: 'center', fontFamily: MONO, fontSize: 36, letterSpacing: 6, color: K.dim, opacity: tag, transform: `translateY(${(1 - tag) * 20}px)` }}>{tagline}</div>
       <div style={{ position: 'absolute', left: 90, right: 90, top: 1160, textAlign: 'center', opacity: tz, transform: `scale(${0.8 + 0.2 * tz})` }}>
-        <div style={{ fontFamily: MONO, fontSize: 32, letterSpacing: 10, color: K.cyan }}>BESOK</div>
+        <div style={{ fontFamily: MONO, fontSize: 32, letterSpacing: 10, color: K.cyan }}>{kicker}</div>
         <div style={{ fontFamily: HURUF, fontWeight: 900, fontSize: 74, letterSpacing: -2, color: '#fff', lineHeight: 1.1 }}>{teaser}</div>
       </div>
     </AbsoluteFill>

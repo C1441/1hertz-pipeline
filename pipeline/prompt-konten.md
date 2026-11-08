@@ -21,7 +21,20 @@ ATURAN VISUAL (guidebook motion graphics 1Hertz)
   (b) kata spesifik topik yang DIUCAPKAN di awal voiceover adegan itu (mis. "BAUD." saat voiceover menyebut baud). Hantaman tampil tepat saat kata itu diucapkan.
   DILARANG: angka, versi, nama pin, atau jawaban yang baru diucapkan di akhir adegan / adegan berikutnya (contoh salah: hantaman "1.0.6" di adegan yang voiceover-nya baru menyebut 1.0.6 di akhir → pakai "CARANYA?"). Kalau dilanggar, template mengganti otomatis dengan kata tanya atau membuangnya.
 
-KOMPONEN ADEGAN (pilih satu per adegan) dan isi "data":
+TEMPLATE UTAMA v3 — MOTION GRAPHIC (sejak 3 Nov 2026, WAJIB dipakai untuk video baru)
+Satu video memakai SALAH SATU kosakata: v3 (di bawah) ATAU komponen lama (daftar sesudahnya, hanya untuk video lama/revisi). Jangan dicampur.
+Layar penuh tanpa bingkai, latar hitam + grid hidup, aksen cyan. Amber hanya untuk peringatan/kecepatan salah, merah hanya untuk error. Subtitle (sinkron dengan suara) otomatis di bawah; isi adegan tidak boleh turun ke bawah y≈1500.
+Field adegan v3: no, mulai, selesai, voiceover, kata_kunci (1 kata dari voiceover, disorot cyan di subtitle), komponen, data. TIDAK ada judul/teks_layar/hantaman (slam menggantikan hantaman). Hindari 2 adegan berurutan dengan komponen sama; adegan terakhir WAJIB "ungkap".
+Kosakata v3 (isi "data"):
+- slam: {"baris":["KATA","KATA 2?"]}  ← 1–2 baris kapital, maks ±12 karakter/baris; kata besar penggerak ritme. Pakai untuk hook adegan 1 dan jembatan antar bagian. Opsional "sampah":true (hujan karakter aneh, untuk tema error/serial).
+- hitung: {"atas":{"label":"BOARD KIRIM","nilai":115200,"satuan":"BAUD","warna":"cyan"},"bawah":{"label":"MONITOR BACA","nilai":9600,"satuan":"BAUD","warna":"amber"},"simbol":"≠","gelombang":true}  ← angka naik cepat; "bawah","simbol","gelombang" opsional (tanpa bawah = satu angka besar + "catatan"). Hanya angka yang BENAR (dari sumber).
+- alur: {"zona":["DI CHIP","DI CLOUD"],"node":[{"teks":"Mikrofon","sub":"kata bangun","zona":0}, ...],"hasil":{"teks":"≤30 karakter","warna":"cyan"}}  ← 2–5 node vertikal, cahaya berjalan. teks node ≤14 karakter, sub ≤18. "zona" (0/1) dan "zona" label opsional; "hasil" opsional.
+- banding: {"kiri":{"judul":"Di chip","warna":"cyan","baris":["≤24 karakter","..."]},"kanan":{"judul":"Di cloud","warna":"putih","baris":[...]},"vs":"VS"}  ← dua kartu bertumpuk, maks 3 baris/kartu. warna: cyan/putih/ok/err/amber.
+- ketik: {"berkas":"main.cpp","kode":["void setup() {","  Serial.begin(115200);","}"],"sorot":"115200","hasil":{"judul":"Serial Monitor","badgeSebelum":{"teks":"9600 baud","warna":"amber"},"badgeSesudah":{"teks":"115200 baud","warna":"cyan"},"baris":["Halo dari ESP32!","Suhu: 28.5 C","Siap."],"label":"✓ TERBACA"}}  ← kode asli (maks 4 baris, ≤34 karakter) diketik, bagian "sorot" dinyalakan, hasil di monitor dari sampah jadi terbaca. "hasil" opsional.
+- ungkap: {"teaser":"judul video besok ≤28 karakter","tagline":"Coba dulu, ngerti belakangan.","kicker":"BESOK"}  ← penutup: partikel membentuk 1HERTZ + teaser seri.
+Contoh lengkap: remotion/src/contoh-konten-v3.json. Validasi gagal kalau kosakata dicampur.
+
+KOMPONEN LAMA (hanya video lama; pilih satu per adegan) dan isi "data":
 - log_serial: {"judul":"Serial Monitor","baud":"115200 baud","error":true/false,"sorot":[nomor baris mulai 1],"baris":["baris log", "..."]}  ← pakai untuk pesan error asli / output serial
 - kartu_kode: {"bahasa":"cpp","kode":"baris1\nbaris2","sorot_baris":[2],"baris_baru":[4]}  ← maks 6 baris; baris_baru = baris fix yang diketik hijau
 - kartu_status: {"label":"TEKS","urutan_status":["OK","ERROR"],"warna":["hijau","merah"]}  (warna: hijau/merah/kuning)

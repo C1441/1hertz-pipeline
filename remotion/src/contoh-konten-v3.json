@@ -1,0 +1,64 @@
+{
+  "versi_skema": "1.0",
+  "id": "2026-11-08-esp32-ngobrol-otak-di-cloud",
+  "dibuat": "2026-11-08T20:30:00+07:00",
+  "tema": "ESP32 bisa diajak ngobrol kayak ChatGPT: telinga di chip, otak di cloud",
+  "status": "siap_produksi",
+  "kelayakan": {
+    "keputusan": "lanjut",
+    "alasan": "Ide #2 Papan Ide 17 Okt (XiaoZhi) yang belum diproduksi; punya jawaban jujur atas judul bombastis; klaim inti dicek ke dokumentasi Espressif."
+  },
+  "strategi": {
+    "seri": "B",
+    "hook_tipe": "pertanyaan_relate",
+    "takeaway": "ESP32 hanya jadi telinga dan mulut: wake word dan audio di chip, model bahasa di cloud; MCP membiarkan AI memilih alat yang disediakan ESP32.",
+    "target_penonton": "Pemula-menengah ESP32 yang penasaran AI di IoT"
+  },
+  "naskah": {
+    "voiceover_lengkap": "ESP32 bisa diajak ngobrol kayak ChatGPT? Bisa. Tapi yang pintar bukan chip-nya. Telinganya di chip, otaknya di cloud. Kamu ucap kata bangun, chip merekam suaramu dan kirim lewat WiFi. Model bahasa di cloud menjawab, lalu speaker memutarnya. Terus, gimana AI nyalain LED? Lewat MCP. ESP32 menyediakan daftar alat, AI tinggal memilih, ESP32 yang menjalankan. Tapi ada syaratnya. Tanpa internet, dia cuma bisa dengar kata bangun, lalu diam. Besok: bisa nggak ESP32 ngobrol tanpa internet? Coba dulu, ngerti belakangan.",
+    "durasi_detik": 35
+  },
+  "adegan": [
+    { "no": 1, "mulai": 0, "selesai": 2.6, "voiceover": "ESP32 bisa diajak ngobrol kayak ChatGPT?", "kata_kunci": "ngobrol", "komponen": "slam", "data": { "baris": ["ESP32", "NGOBROL?"] } },
+    { "no": 2, "mulai": 2.6, "selesai": 7.6, "voiceover": "Bisa. Tapi yang pintar bukan chip-nya. Telinganya di chip, otaknya di cloud.", "kata_kunci": "cloud", "komponen": "banding",
+      "data": { "kiri": { "judul": "Di chip", "warna": "cyan", "baris": ["Dengar kata bangun", "Rekam suaramu", "Putar jawaban"] }, "kanan": { "judul": "Di cloud", "warna": "putih", "baris": ["Model bahasa", "Qwen, DeepSeek", "Susun jawaban"] }, "vs": "+" } },
+    { "no": 3, "mulai": 7.6, "selesai": 14, "voiceover": "Kamu ucap kata bangun, chip merekam suaramu dan kirim lewat WiFi. Model bahasa di cloud menjawab, lalu speaker memutarnya.", "kata_kunci": "WiFi", "komponen": "alur",
+      "data": { "zona": ["DI CHIP", "DI CLOUD"], "node": [
+        { "teks": "Mikrofon", "sub": "kata bangun", "zona": 0 },
+        { "teks": "ESP32", "sub": "rekam + kirim", "zona": 0 },
+        { "teks": "WiFi", "sub": "ke server", "zona": 0 },
+        { "teks": "Model bahasa", "sub": "Qwen / DeepSeek", "zona": 1 },
+        { "teks": "Speaker", "sub": "jawaban diputar", "zona": 0 } ],
+        "hasil": { "teks": "Telinga lokal, otak jauh", "warna": "cyan" } } },
+    { "no": 4, "mulai": 14, "selesai": 16.6, "voiceover": "Terus, gimana AI nyalain LED?", "kata_kunci": "LED", "komponen": "slam", "data": { "baris": ["GIMANA", "NYALAIN LED?"] } },
+    { "no": 5, "mulai": 16.6, "selesai": 24, "voiceover": "Lewat MCP. ESP32 menyediakan daftar alat, AI tinggal memilih, ESP32 yang menjalankan.", "kata_kunci": "MCP", "komponen": "alur",
+      "data": { "zona": ["DI ESP32", "LEWAT AI"], "node": [
+        { "teks": "Ucapanmu", "sub": "\"nyalakan lampu\"", "zona": 1 },
+        { "teks": "AI pilih alat", "sub": "dari daftar MCP", "zona": 1 },
+        { "teks": "ESP32 jalankan", "sub": "GPIO / LED", "zona": 0 },
+        { "teks": "LED menyala", "sub": "", "zona": 0 } ],
+        "hasil": { "teks": "AI tidak sentuh pin langsung", "warna": "cyan" } } },
+    { "no": 6, "mulai": 24, "selesai": 30, "voiceover": "Tapi ada syaratnya. Tanpa internet, dia cuma bisa dengar kata bangun, lalu diam.", "kata_kunci": "internet", "komponen": "banding",
+      "data": { "kiri": { "judul": "Tanpa internet", "warna": "err", "baris": ["Dengar kata bangun", "Lalu diam"] }, "kanan": { "judul": "Ada internet", "warna": "ok", "baris": ["Bisa ngobrol", "Bisa nyalain LED"] }, "vs": "VS" } },
+    { "no": 7, "mulai": 30, "selesai": 35, "voiceover": "Besok: bisa nggak ESP32 ngobrol tanpa internet? Coba dulu, ngerti belakangan.", "kata_kunci": "besok", "komponen": "ungkap", "data": { "teaser": "Ngobrol tanpa internet?", "tagline": "Coba dulu, ngerti belakangan.", "kicker": "BESOK" } }
+  ],
+  "publikasi": {
+    "judul": "ESP32 bisa ngobrol kayak ChatGPT? Ini yang sebenarnya jalan di chip",
+    "opsi_judul": ["ESP32 bisa ngobrol kayak ChatGPT? Ini yang sebenarnya jalan di chip", "Telinga di chip, otak di cloud: cara ESP32 diajak ngobrol"],
+    "deskripsi": "ESP32 bisa diajak ngobrol, tapi bagian yang pintar ada di cloud. Wake word dan audio jalan di chip; model bahasa (Qwen, DeepSeek) jalan di server. MCP dipakai agar AI bisa memilih alat seperti LED yang disediakan ESP32.\n\nSumber: dokumentasi Espressif untuk komponen Xiaozhi (docs.espressif.com/projects/esp-iot-solution/en/latest/ai/xiaozhi.html).",
+    "hashtag_youtube": ["#shorts", "#esp32", "#iot", "#1Hertz"],
+    "tags_youtube": ["esp32 ai", "esp32 ngobrol", "xiaozhi esp32", "mcp esp32", "esp32 suara"],
+    "caption_tiktok": "ESP32 bisa ngobrol kayak ChatGPT? Telinganya di chip, otaknya di cloud.",
+    "hashtag_tiktok": ["#esp32", "#iot", "#arduino"],
+    "teks_cover": "ESP32 ngobrol?",
+    "pinned_comment": "Menurutmu ESP32 bisa ngobrol tanpa internet? Tulis di komentar."
+  },
+  "qa": {
+    "perlu_dicek": ["ASR (suara ke teks) dan TTS tidak disebut lokasinya di dokumentasi Espressif; video tidak mengklaimnya", "Chip yang didukung: dokumen komponen menyebut ESP32-S3; video tidak menyebut daftar chip"],
+    "risiko": ["Klaim 'tanpa internet hanya dengar kata bangun' berdasar deskripsi repo (wake word offline lewat ESP-SR, percakapan lewat server)"]
+  },
+  "sumber": [
+    { "judul": "Espressif: Xiaozhi AI Chatbot (esp-iot-solution)", "url": "https://docs.espressif.com/projects/esp-iot-solution/en/latest/ai/xiaozhi.html" },
+    { "judul": "GitHub: 78/xiaozhi-esp32", "url": "https://github.com/78/xiaozhi-esp32" }
+  ]
+}

@@ -1,5 +1,8 @@
 // Cek field wajib JSON konten 1Hertz (sama dengan node "Cek field wajib" di n8n).
 const KOMPONEN_OK = ['kartu_status', 'kartu_kode', 'x_vs_y', 'kartu_masalah', 'kartu_solusi', 'diagram', 'bukti_asli', 'ilustrasi', 'cta', 'log_serial', 'sinyal', 'garis_waktu', 'lembar'];
+// Template v3 (motion graphic, 3 Nov 2026): kosakata baru. Satu video memakai SALAH SATU kosakata, tidak dicampur.
+const KOMPONEN_V3 = ['slam', 'hitung', 'alur', 'banding', 'ketik', 'ungkap'];
+const pakaiV3 = (d) => Array.isArray(d && d.adegan) && d.adegan.length > 0 && d.adegan.every((s) => KOMPONEN_V3.includes(s.komponen));
 
 function cek(d) {
   const err = [];
@@ -16,13 +19,14 @@ function cek(d) {
   const a = Array.isArray(d.adegan) ? d.adegan : [];
   req(a.length >= 4, 'adegan kurang dari 4');
   a.forEach((s, i) => {
-    if (!KOMPONEN_OK.includes(s.komponen)) err.push(`adegan ${i + 1}: komponen "${s.komponen}" tidak dikenal`);
+    if (!KOMPONEN_OK.includes(s.komponen) && !KOMPONEN_V3.includes(s.komponen)) err.push(`adegan ${i + 1}: komponen "${s.komponen}" tidak dikenal`);
     if (i > 0 && Math.abs(s.mulai - a[i - 1].selesai) > 0.01) err.push(`adegan ${i + 1}: waktu tidak nyambung`);
     if (s.judul !== undefined && !(Array.isArray(s.judul) && s.judul.length === 2 && s.judul.every((x) => typeof x === 'string' && x.length <= 26)))
       err.push(`adegan ${i + 1}: judul harus ["baris 1","baris 2"], tiap baris maks 26 karakter`);
     if (s.hantaman !== undefined && !(typeof s.hantaman === 'string' && s.hantaman.trim().length > 0 && s.hantaman.trim().length <= 10))
       err.push(`adegan ${i + 1}: hantaman harus 1 kata, maks 10 karakter`);
   });
+  if (a.some((x) => KOMPONEN_V3.includes(x.komponen)) && !pakaiV3(d)) err.push('kosakata v3 (slam/hitung/alur/banding/ketik/ungkap) tidak boleh dicampur dengan komponen lama');
   const nHantaman = a.filter((s) => s.hantaman).length;
   req(nHantaman <= 3, `hantaman ${nHantaman} kali (maks 3 per video)`);
   const p = d.publikasi || {};
@@ -44,7 +48,7 @@ function cek(d) {
     if (panjang) peringatan.push(`${panjang} adegan >7 dtk`);
     a.forEach((s, i) => { if (i > 0 && s.komponen === a[i - 1].komponen) peringatan.push(`adegan ${i}-${i + 1} komponen sama`); });
     if (!(d.strategi && d.strategi.hook_tipe)) peringatan.push('strategi.hook_tipe kosong');
-    if (a[a.length - 1].komponen !== 'cta') peringatan.push('adegan terakhir bukan cta');
+    if (!['cta', 'ungkap'].includes(a[a.length - 1].komponen)) peringatan.push('adegan terakhir bukan cta');
   }
 
   const lanjut = err.length === 0 && d.status === 'siap_produksi' && d.kelayakan.keputusan === 'lanjut';
@@ -65,4 +69,4 @@ function cek(d) {
   };
 }
 
-module.exports = { cek };
+module.exports = { cek, pakaiV3, KOMPONEN_V3 };
