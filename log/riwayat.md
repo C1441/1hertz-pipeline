@@ -33,3 +33,4 @@
 | 2026-10-28 12:02 | Dokumen tanpa judul | privat ✅ | cEzzkAINqR8 | produksi 2.6 menit · ON AIR ✅ · hook: ? · ⚠ hook 4.0 dtk (>3), hook 12 kata (>8), rata-rata adegan 5.1 dtk (>4,5), strategi.hook_tipe kosong |
 | 2026-10-30 07:38 | Dokumen tanpa judul | privat ✅ | _91V60FsyjA | produksi 3.7 menit · ON AIR ✅ · hook: hasil_dulu |
 | 2026-11-03 08:15 | Dokumen tanpa judul | privat ✅ | g1pH_k1co_4 | produksi 3.0 menit · ON AIR ✅ · hook: miskonsepsi |
+| 2026-11-08 13:38 | 2026-11-08-esp32-ngobrol-otak-di-cloud.json | privat ✅ | 7d46TId_23w | produksi 2.2 menit · ON AIR ✅ · hook: pertanyaan_relate · ⚠ rata-rata adegan 5.0 dtk (>4,5), 1 adegan >7 dtk |
