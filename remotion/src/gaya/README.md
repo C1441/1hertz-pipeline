@@ -1,3 +1,8 @@
+# Template utama sejak 3 Nov 2026: Short1HertzV3 (motion graphic)
+Komposisi `Short1HertzV3` (src/Short1HertzV3.tsx) + kit `gaya/mg.tsx` (latar hidup, slam, ungkap) dan `gaya/mg3.tsx` (komponen berdata: slam, hitung, alur, banding, ketik, ungkap). Layar penuh 1080x1920 tanpa bingkai, aksen cyan. Pipeline memilih V3 otomatis bila semua komponen adegan adalah kosakata v3 (`pakaiV3` di validasi.js); JSON lama tetap jalan di `Short1Hertz`. Subtitle sinkron lewat selaras.js (aproksimasi dari jeda suara, bukan alignment kata nyata). Contoh: src/contoh-konten-v3.json. Prototipe 15 dtk: komposisi Proto15.
+
+---
+
 # Gaya visual 1Hertz (template aktif sejak 16 Okt 2026)
 
 Template `Short1Hertz` (src/Short1Hertz.tsx) mengikuti **Guidebook Motion Graphics 1Hertz** (dokumen di claude.ai).

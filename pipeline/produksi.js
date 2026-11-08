@@ -208,7 +208,7 @@ if (require.main === module) (async () => {
   const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
   const extra = process.env.BROWSER_EXEC ? [`--browser-executable=${process.env.BROWSER_EXEC}`] : [];
   if (process.env.RENDER_CONCURRENCY) extra.push(`--concurrency=${Math.max(1, Math.min(Number(process.env.RENDER_CONCURRENCY) || 1, os.cpus().length))}`);
-  const r = spawnSync(npx, ['remotion', 'render', 'src/index.tsx', 'Short1Hertz', keluar, `--props=${fileProps}`, '--log=error', ...extra], {
+  const r = spawnSync(npx, ['remotion', 'render', 'src/index.tsx', require('./validasi').pakaiV3(konten) ? 'Short1HertzV3' : 'Short1Hertz', keluar, `--props=${fileProps}`, '--log=error', ...extra], {
     cwd: REMOTION, stdio: ['ignore', 'inherit', 'inherit'], shell: process.platform === 'win32',
   });
   if (r.status !== 0 || !fs.existsSync(keluar)) gagal(`Render gagal (kode ${r.status})`);

@@ -28,7 +28,7 @@ const log = (...a) => console.error('[qa]', ...a);
   log('bundle…');
   const serveUrl = await bundle({ entryPoint: path.join(REMOTION, 'src', 'index.tsx'), publicDir: path.join(REMOTION, 'public'), onProgress: () => {} });
   const browser = await openBrowser('chrome', { browserExecutable: process.env.BROWSER_EXEC || null, logLevel: 'error' });
-  const composition = await selectComposition({ serveUrl, id: 'Short1Hertz', inputProps: props, puppeteerInstance: browser, logLevel: 'error' });
+  const composition = await selectComposition({ serveUrl, id: require('./validasi').pakaiV3(props.konten) ? 'Short1HertzV3' : 'Short1Hertz', inputProps: props, puppeteerInstance: browser, logLevel: 'error' });
 
   const temuan = [];
   let jadwalHantaman = null;
