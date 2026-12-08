@@ -34,3 +34,4 @@
 | 2026-10-30 07:38 | Dokumen tanpa judul | privat ✅ | _91V60FsyjA | produksi 3.7 menit · ON AIR ✅ · hook: hasil_dulu |
 | 2026-11-03 08:15 | Dokumen tanpa judul | privat ✅ | g1pH_k1co_4 | produksi 3.0 menit · ON AIR ✅ · hook: miskonsepsi |
 | 2026-11-08 13:38 | 2026-11-08-esp32-ngobrol-otak-di-cloud.json | privat ✅ | 7d46TId_23w | produksi 2.2 menit · ON AIR ✅ · hook: pertanyaan_relate · ⚠ rata-rata adegan 5.0 dtk (>4,5), 1 adegan >7 dtk |
+| 2026-12-08 04:39 | 2026-12-08-esp32-baru-bootloop-cek-3-hal.json | privat ✅ | 9oaDz-jWBWw | produksi 1.6 menit · ON AIR ✅ · hook: pertanyaan_relate · ⚠ rata-rata adegan 5.2 dtk (>4,5) |
