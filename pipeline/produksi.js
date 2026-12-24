@@ -130,8 +130,9 @@ async function buatSuara(teks) {
 const crypto = require('crypto');
 const { selaraskan } = require('./selaras');
 
-function pilihMusik() {
+function pilihMusik(pilihan) {
   const dir = path.join(REMOTION, 'public', 'musik');
+  if (pilihan && /^[a-z0-9._-]+\.(wav|mp3|m4a|ogg)$/i.test(pilihan) && fs.existsSync(path.join(dir, pilihan))) return 'musik/' + pilihan;
   let f = [];
   try { f = fs.readdirSync(dir).filter((x) => /\.(wav|mp3|m4a|ogg)$/i.test(x)); } catch {}
   if (!f.length) return undefined;
@@ -187,7 +188,7 @@ if (require.main === module) (async () => {
     audio: `audio/${id}.wav`,
     kata: sel.kata,
     amplitudo: sel.amplitudo,
-    musik: process.env.TANPA_MUSIK === '1' ? undefined : pilihMusik(),
+    musik: process.env.TANPA_MUSIK === '1' ? undefined : pilihMusik(konten.musik_pilih),
   };
   const fileProps = path.join(REMOTION, 'out', `props-${id}.json`);
   fs.mkdirSync(path.dirname(fileProps), { recursive: true });

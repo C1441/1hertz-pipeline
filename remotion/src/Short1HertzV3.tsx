@@ -75,6 +75,8 @@ export const Short1HertzV3: React.FC<Props> = ({ konten, audio, kata, amplitudo,
   const amp = amplitudo ?? [];
   const tag = useMemo(() => {
     const h = (konten?.publikasi?.hashtag_youtube ?? []).map((x: string) => x.replace('#', '')).find((x: string) => x && !/shorts|1hertz/i.test(x));
+    const seri = String(konten?.strategi?.seri_label || '').trim();
+    if (seri) return `1HERTZ · ${seri.toUpperCase().slice(0, 22)}`;   // penanda seri bernomor, mis. "ESP32 ERROR #1"
     return `1HERTZ · ${String(h || 'IOT').toUpperCase().slice(0, 12)}`;
   }, [konten]);
 
