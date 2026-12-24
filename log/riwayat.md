@@ -44,3 +44,5 @@
 | 2026-12-24 11:55 | 2026-12-28-i2c-apa-itu.json | terjadwal 2026-12-28T05:00Z ⏰ | HIB8jdm8pqs | produksi 2.3 menit · ON AIR ✅ · hook: angka · ⚠ rata-rata adegan 4.5 dtk (>4,5) |
 | 2026-12-24 12:01 | 2026-12-28-guru-meditation-loadprohibited.json | gagal produksi | - | QA visual: adegan 7 (ungkap) (dtk 36.0): tertutup tombol YouTube (kanan bawah): "Serial Monitor S3 kosong?" |
 | 2026-12-24 12:02 | 2026-12-26-input-pullup-apa-itu.json | terjadwal 2026-12-26T05:00Z ⏰ | Vw6Icj6BevE | produksi 2.5 menit · ON AIR ✅ · hook: pertanyaan_relate |
+| 2026-12-24 12:10 | 2026-12-27-esp32-wifi-hanya-24ghz.json | terjadwal 2026-12-27T05:00Z ⏰ | qwnwLY0Fmd4 | produksi 2.6 menit · ON AIR ✅ · hook: angka |
+| 2026-12-24 12:12 | 2026-12-28-guru-meditation-loadprohibited.json | terjadwal 2026-12-28T12:00Z ⏰ | oI15TD-oLCo | produksi 2.1 menit · ON AIR ✅ · hook: error_langsung |
