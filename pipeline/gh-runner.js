@@ -86,14 +86,29 @@ async function pindah(token, fileId, ke) {
   await google(token, `${URL_DRIVE}/files/${fileId}?addParents=${FOLDER[ke]}&removeParents=${FOLDER.antrian}&supportsAllDrives=true&fields=id`, { method: 'PATCH' });
 }
 
+// Terbit terjadwal (eksperimen 25–31 Des 2026, izin Okta 24 Des): video tetap diunggah PRIVAT, lalu YouTube
+// menerbitkannya sendiri di `publishAt`. Syarat: publikasi.terbit_pada (ISO + zona) di masa depan, peringatan ritme ≤ 3,
+// dan file pipeline/TAHAN_TERBIT tidak ada (sakelar darurat). Selain itu tetap privat seperti biasa.
+function tentukanJadwal(meta) {
+  if (!meta.terbitPada) return { iso: null, alasan: '' };
+  if (fs.existsSync(path.join(__dirname, 'TAHAN_TERBIT'))) return { iso: null, alasan: 'ditahan (TAHAN_TERBIT)' };
+  const t = new Date(meta.terbitPada);
+  if (isNaN(t)) return { iso: null, alasan: 'terbit_pada tidak valid' };
+  if (t.getTime() < Date.now() + 3 * 60 * 1000) return { iso: null, alasan: 'jadwal sudah lewat, tetap privat' };
+  if ((meta.peringatan || []).length > 3) return { iso: null, alasan: 'peringatan mutu >3, tetap privat' };
+  return { iso: t.toISOString(), alasan: '' };
+}
+
 async function uploadYouTube(token, fileVideo, meta) {
+  const jadwal = tentukanJadwal(meta);
+  meta.jadwal = jadwal;
   const ukuran = fs.statSync(fileVideo).size;
   const awal = await google(token, `${URL_UPLOAD}/videos?uploadType=resumable&part=snippet,status`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(ukuran) },
     body: JSON.stringify({
       snippet: { title: meta.judul, description: meta.deskripsi, tags: meta.tags, categoryId: '28', defaultLanguage: 'id', defaultAudioLanguage: 'id' },
-      status: { privacyStatus: 'private', selfDeclaredMadeForKids: false },
+      status: { privacyStatus: 'private', selfDeclaredMadeForKids: false, ...(jadwal.iso ? { publishAt: jadwal.iso } : {}) },
     }),
   });
   const lokasi = awal.headers.get('location');
@@ -262,7 +277,7 @@ async function modeProses() {
       let onAir = 'ON AIR ✅';
       try { await simpanOnAir(tokenBaru, fileVideo, JSON.parse(fs.readFileSync(fileJson, 'utf8')), idYt); }
       catch (e) { onAir = 'ON AIR gagal'; log('simpan ke ON AIR gagal:', e.message); if (process.env.GITHUB_ACTIONS) console.log(`::warning title=ON AIR::${e.message.slice(0, 300)}`); }
-      catat(`| ${waktu} | ${f.name}${f.ide ? ` [${f.ide.hari}]` : ''} | privat ✅ | ${idYt} | produksi ${menit} menit · ${onAir}${f.revisi ? ` · revisi dari ${f.revisi}` : ''} · hook: ${v.hook || '?'}${v.peringatan.length ? ` · ⚠ ${v.peringatan.join(', ').replace(/\|/g, '/')}` : ''} |`);
+      catat(`| ${waktu} | ${f.name}${f.ide ? ` [${f.ide.hari}]` : ''} | ${v.jadwal && v.jadwal.iso ? `terjadwal ${v.jadwal.iso.slice(0, 16)}Z ⏰` : 'privat ✅'} | ${idYt} | produksi ${menit} menit · ${onAir}${f.revisi ? ` · revisi dari ${f.revisi}` : ''} · ${v.jadwal && v.jadwal.alasan ? `jadwal: ${v.jadwal.alasan} · ` : ''}hook: ${v.hook || '?'}${v.peringatan.length ? ` · ⚠ ${v.peringatan.join(', ').replace(/\|/g, '/')}` : ''} |`);
       keluaran('video_terakhir', idYt);
     } catch (e) {
       log('upload gagal:', e.message); galat('upload gagal: ' + e.message);
