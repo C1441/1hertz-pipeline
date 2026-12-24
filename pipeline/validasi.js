@@ -62,6 +62,7 @@ function cek(d) {
     error: err,
     peringatan,
     hook: (d.strategi && d.strategi.hook_tipe) || '',
+    terbitPada: String((d.publikasi && d.publikasi.terbit_pada) || ''),
     id: d.id,
     judul: p.judul,
     deskripsi: (p.deskripsi || '') + '\n\n' + tagar.join(' '),
