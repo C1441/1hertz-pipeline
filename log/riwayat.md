@@ -42,3 +42,5 @@
 | 2026-12-24 11:49 | 2026-12-27-esp32-wifi-hanya-24ghz.json | gagal produksi | - | QA visual: adegan 3 (hitung) (dtk 15.8): teks tumpang tindih: "SAMPAI" × "→" |
 | 2026-12-24 11:53 | 2026-12-27-gpio-input-only-led-tidak-nyala.json | terjadwal 2026-12-27T12:00Z ⏰ | eePj9yVB-7c | produksi 1.9 menit · ON AIR ✅ · hook: pertanyaan_relate |
 | 2026-12-24 11:55 | 2026-12-28-i2c-apa-itu.json | terjadwal 2026-12-28T05:00Z ⏰ | HIB8jdm8pqs | produksi 2.3 menit · ON AIR ✅ · hook: angka · ⚠ rata-rata adegan 4.5 dtk (>4,5) |
+| 2026-12-24 12:01 | 2026-12-28-guru-meditation-loadprohibited.json | gagal produksi | - | QA visual: adegan 7 (ungkap) (dtk 36.0): tertutup tombol YouTube (kanan bawah): "Serial Monitor S3 kosong?" |
+| 2026-12-24 12:02 | 2026-12-26-input-pullup-apa-itu.json | terjadwal 2026-12-26T05:00Z ⏰ | Vw6Icj6BevE | produksi 2.5 menit · ON AIR ✅ · hook: pertanyaan_relate |
