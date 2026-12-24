@@ -38,3 +38,5 @@
 | 2026-12-24 11:31 | 2026-12-25-esp32-reset-pas-wifi-nyala.json | terjadwal 2026-12-25T05:00Z ⏰ | TLF4XbLqMgY | produksi 2.4 menit · ON AIR ✅ · hook: error_langsung |
 | 2026-12-24 11:40 | 2026-12-25-esp32-failed-to-connect-boot-mode.json | terjadwal 2026-12-25T12:00Z ⏰ | jachJHYbNRo | produksi 3.3 menit · ON AIR ✅ · hook: miskonsepsi |
 | 2026-12-24 11:44 | 2026-12-26-input-pullup-apa-itu.json | gagal produksi | - | QA visual: adegan 6 (hitung) (dtk 27.2): teks tumpang tindih: "ESP32" × "≠" |
+| 2026-12-24 11:46 | 2026-12-26-esp32-ngobrol-tanpa-internet.json | terjadwal 2026-12-26T12:00Z ⏰ | wpTZFlRmAcM | produksi 3.2 menit · ON AIR ✅ · hook: miskonsepsi |
+| 2026-12-24 11:49 | 2026-12-27-esp32-wifi-hanya-24ghz.json | gagal produksi | - | QA visual: adegan 3 (hitung) (dtk 15.8): teks tumpang tindih: "SAMPAI" × "→" |
