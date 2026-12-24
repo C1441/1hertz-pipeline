@@ -46,3 +46,4 @@
 | 2026-12-24 12:02 | 2026-12-26-input-pullup-apa-itu.json | terjadwal 2026-12-26T05:00Z ⏰ | Vw6Icj6BevE | produksi 2.5 menit · ON AIR ✅ · hook: pertanyaan_relate |
 | 2026-12-24 12:10 | 2026-12-27-esp32-wifi-hanya-24ghz.json | terjadwal 2026-12-27T05:00Z ⏰ | qwnwLY0Fmd4 | produksi 2.6 menit · ON AIR ✅ · hook: angka |
 | 2026-12-24 12:12 | 2026-12-28-guru-meditation-loadprohibited.json | terjadwal 2026-12-28T12:00Z ⏰ | oI15TD-oLCo | produksi 2.1 menit · ON AIR ✅ · hook: error_langsung |
+| 2026-12-24 15:05 | 2026-12-24-contoh-seri-esp32-error-1-sketch-too-big.json | privat ✅ | piLWvi16dZA | produksi 2.6 menit · ON AIR ✅ · hook: error_langsung |
