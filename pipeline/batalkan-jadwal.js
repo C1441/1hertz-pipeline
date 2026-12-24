@@ -12,8 +12,8 @@ const wajib = (n) => { const v = (process.env[n] || '').trim(); if (!v) throw ne
   const g = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=status&id=${id}`, { headers: H })).json();
   const s = g.items && g.items[0] && g.items[0].status;
   console.log('status sebelum:', JSON.stringify({ privacyStatus: s && s.privacyStatus, publishAt: s && s.publishAt }));
-  if (!s) throw new Error('video tidak ditemukan');
-  const body = { id, status: { privacyStatus: 'private', selfDeclaredMadeForKids: s.selfDeclaredMadeForKids === true, embeddable: s.embeddable !== false, license: s.license || 'youtube' } };
+  const st = s || {};
+  const body = { id, status: { privacyStatus: 'private', selfDeclaredMadeForKids: st.selfDeclaredMadeForKids === true, embeddable: st.embeddable !== false, license: st.license || 'youtube' } };
   const r = await fetch('https://www.googleapis.com/youtube/v3/videos?part=status', { method: 'PUT', headers: H, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   console.log('PUT', r.status, JSON.stringify({ privacyStatus: j.status && j.status.privacyStatus, publishAt: j.status && j.status.publishAt }));
