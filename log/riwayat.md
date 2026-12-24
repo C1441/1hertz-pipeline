@@ -40,3 +40,5 @@
 | 2026-12-24 11:44 | 2026-12-26-input-pullup-apa-itu.json | gagal produksi | - | QA visual: adegan 6 (hitung) (dtk 27.2): teks tumpang tindih: "ESP32" × "≠" |
 | 2026-12-24 11:46 | 2026-12-26-esp32-ngobrol-tanpa-internet.json | terjadwal 2026-12-26T12:00Z ⏰ | wpTZFlRmAcM | produksi 3.2 menit · ON AIR ✅ · hook: miskonsepsi |
 | 2026-12-24 11:49 | 2026-12-27-esp32-wifi-hanya-24ghz.json | gagal produksi | - | QA visual: adegan 3 (hitung) (dtk 15.8): teks tumpang tindih: "SAMPAI" × "→" |
+| 2026-12-24 11:53 | 2026-12-27-gpio-input-only-led-tidak-nyala.json | terjadwal 2026-12-27T12:00Z ⏰ | eePj9yVB-7c | produksi 1.9 menit · ON AIR ✅ · hook: pertanyaan_relate |
+| 2026-12-24 11:55 | 2026-12-28-i2c-apa-itu.json | terjadwal 2026-12-28T05:00Z ⏰ | HIB8jdm8pqs | produksi 2.3 menit · ON AIR ✅ · hook: angka · ⚠ rata-rata adegan 4.5 dtk (>4,5) |
