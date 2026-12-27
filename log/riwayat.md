@@ -47,3 +47,5 @@
 | 2026-12-24 12:10 | 2026-12-27-esp32-wifi-hanya-24ghz.json | terjadwal 2026-12-27T05:00Z ⏰ | qwnwLY0Fmd4 | produksi 2.6 menit · ON AIR ✅ · hook: angka |
 | 2026-12-24 12:12 | 2026-12-28-guru-meditation-loadprohibited.json | terjadwal 2026-12-28T12:00Z ⏰ | oI15TD-oLCo | produksi 2.1 menit · ON AIR ✅ · hook: error_langsung |
 | 2026-12-24 15:05 | 2026-12-24-contoh-seri-esp32-error-1-sketch-too-big.json | privat ✅ | piLWvi16dZA | produksi 2.6 menit · ON AIR ✅ · hook: error_langsung |
+| 2026-12-27 12:27 | 2026-12-29-esp32-vs-esp8266-pemula.json | terjadwal 2026-12-29T05:00Z ⏰ | vnmGriA4goo | produksi 1.6 menit · ON AIR ✅ · hook: angka |
+| 2026-12-27 12:29 | 2026-12-29-serial-monitor-kosong-esp32-s3.json | terjadwal 2026-12-29T12:00Z ⏰ | QeRjPuFuCE4 | produksi 1.6 menit · ON AIR ✅ · hook: pertanyaan_relate |
