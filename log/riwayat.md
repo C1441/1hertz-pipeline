@@ -51,3 +51,5 @@
 | 2026-12-27 12:29 | 2026-12-29-serial-monitor-kosong-esp32-s3.json | terjadwal 2026-12-29T12:00Z ⏰ | QeRjPuFuCE4 | produksi 1.6 menit · ON AIR ✅ · hook: pertanyaan_relate |
 | 2026-12-27 12:36 | 2026-12-30-deep-sleep-esp32-hemat-baterai.json | terjadwal 2026-12-30T05:00Z ⏰ | W6v0fQoO-_k | produksi 2.0 menit · ON AIR ✅ · hook: miskonsepsi |
 | 2026-12-27 12:38 | 2026-12-30-sketch-too-big-partisi-esp32.json | terjadwal 2026-12-30T12:00Z ⏰ | e7f6-VBJR6k | produksi 1.7 menit · ON AIR ✅ · hook: error_langsung |
+| 2026-12-27 12:43 | 2026-12-31-arduino-uno-vs-esp32-level-tegangan.json | terjadwal 2026-12-31T05:00Z ⏰ | HIXtxY359SM | produksi 1.9 menit · ON AIR ✅ · hook: miskonsepsi |
+| 2026-12-27 12:46 | 2026-12-31-esp32-vs-esp32-s3-untuk-ai.json | terjadwal 2026-12-31T12:00Z ⏰ | Iw5WVIYSQhA | produksi 2.2 menit · ON AIR ✅ · hook: pertanyaan_relate |
