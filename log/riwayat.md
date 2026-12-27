@@ -49,3 +49,5 @@
 | 2026-12-24 15:05 | 2026-12-24-contoh-seri-esp32-error-1-sketch-too-big.json | privat ✅ | piLWvi16dZA | produksi 2.6 menit · ON AIR ✅ · hook: error_langsung |
 | 2026-12-27 12:27 | 2026-12-29-esp32-vs-esp8266-pemula.json | terjadwal 2026-12-29T05:00Z ⏰ | vnmGriA4goo | produksi 1.6 menit · ON AIR ✅ · hook: angka |
 | 2026-12-27 12:29 | 2026-12-29-serial-monitor-kosong-esp32-s3.json | terjadwal 2026-12-29T12:00Z ⏰ | QeRjPuFuCE4 | produksi 1.6 menit · ON AIR ✅ · hook: pertanyaan_relate |
+| 2026-12-27 12:36 | 2026-12-30-deep-sleep-esp32-hemat-baterai.json | terjadwal 2026-12-30T05:00Z ⏰ | W6v0fQoO-_k | produksi 2.0 menit · ON AIR ✅ · hook: miskonsepsi |
+| 2026-12-27 12:38 | 2026-12-30-sketch-too-big-partisi-esp32.json | terjadwal 2026-12-30T12:00Z ⏰ | e7f6-VBJR6k | produksi 1.7 menit · ON AIR ✅ · hook: error_langsung |
