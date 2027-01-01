@@ -1,5 +1,7 @@
 name: Laporan performa channel
 on:
+  schedule:
+    - cron: '40 17 * * *'   # tiap hari 00:40 WIB
   workflow_dispatch: {}
 permissions:
   contents: read
