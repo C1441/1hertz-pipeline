@@ -18,4 +18,5 @@ jobs:
           node-version: '22'
       - name: Token dari file privat Drive (jika ada)
         run: node pipeline/ambil-token.js
+      - run: node pipeline/ambil-token.js
       - run: node pipeline/laporan-performa.js
