@@ -1,0 +1,21 @@
+name: Laporan performa channel
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  laporan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Token dari file privat Drive (jika ada)
+        run: node pipeline/ambil-token.js
+      - run: node pipeline/laporan-performa.js
