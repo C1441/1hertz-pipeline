@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Token dari file privat Drive (jika ada)
+        run: node pipeline/ambil-token.js
       - name: Font + ffmpeg
         run: |
           sudo apt-get update -qq

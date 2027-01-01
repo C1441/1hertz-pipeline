@@ -32,5 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Token dari file privat Drive (jika ada)
+        run: node pipeline/ambil-token.js
       - name: Laporan Analis (selalu) + Papan Ide 2 tahap (kalau SAKLAR HIDUP atau dijalankan manual)
         run: node pipeline/papan-ide.js buat

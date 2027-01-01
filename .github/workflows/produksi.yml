@@ -32,6 +32,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Token dari file privat Drive (jika ada)
+        run: node pipeline/ambil-token.js
+
       - name: Cek antrian Drive
         id: cek
         run: node pipeline/gh-runner.js cek

@@ -31,6 +31,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Token dari file privat Drive (jika ada)
+        run: node pipeline/ambil-token.js
       - name: Unduh dari Drive lalu unggah ke YouTube (PRIVAT)
         run: |
           mkdir -p hasil

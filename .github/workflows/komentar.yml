@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Token dari file privat Drive (jika ada)
+        run: node pipeline/ambil-token.js
       - name: Posting komentar di video yang sudah publik
         run: node pipeline/komentar.js kirim
       - name: Simpan catatan komentar
