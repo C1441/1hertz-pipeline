@@ -53,3 +53,5 @@
 | 2026-12-27 12:38 | 2026-12-30-sketch-too-big-partisi-esp32.json | terjadwal 2026-12-30T12:00Z ⏰ | e7f6-VBJR6k | produksi 1.7 menit · ON AIR ✅ · hook: error_langsung |
 | 2026-12-27 12:43 | 2026-12-31-arduino-uno-vs-esp32-level-tegangan.json | terjadwal 2026-12-31T05:00Z ⏰ | HIXtxY359SM | produksi 1.9 menit · ON AIR ✅ · hook: miskonsepsi |
 | 2026-12-27 12:46 | 2026-12-31-esp32-vs-esp32-s3-untuk-ai.json | terjadwal 2026-12-31T12:00Z ⏰ | Iw5WVIYSQhA | produksi 2.2 menit · ON AIR ✅ · hook: pertanyaan_relate |
+| 2027-01-01 12:09 | 2027-01-02-esp32-error-2-serial-monitor-karakter-aneh.json | terjadwal 2027-01-02T05:00Z ⏰ | 5o_Aor2Z3ek | produksi 1.7 menit · ON AIR ✅ · hook: error_langsung · ⚠ rata-rata adegan 4.9 dtk (>4,5) |
+| 2027-01-01 12:11 | 2027-01-02-esp32-error-3-gpio-6-11-pin-flash.json | terjadwal 2027-01-02T12:00Z ⏰ | eFdWlMBNhPA | produksi 1.5 menit · ON AIR ✅ · hook: error_langsung · ⚠ rata-rata adegan 4.8 dtk (>4,5) |
